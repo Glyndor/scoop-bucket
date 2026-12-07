@@ -505,7 +505,7 @@ update-commits-only-from-main	.github/workflows/update.yml	[ "$REF" = refs/heads
 cancel-others-lists-event	scripts/ci/cancel/others.sh	--event pull_request --branch "$HEAD_BRANCH"	--branch "$HEAD_BRANCH"	tests/ci/cancel/others.test.sh
 cancel-others-lists-branch	scripts/ci/cancel/others.sh	--branch "$HEAD_BRANCH" \	--branch "" \	tests/ci/cancel/others.test.sh
 cancel-others-lists-commit	scripts/ci/cancel/others.sh	--commit "$HEAD_SHA" --limit 100	--limit 100	tests/ci/cancel/others.test.sh
-cancel-others-needs-failure	scripts/ci/cancel/others.sh	if not any(str(run.get("conclusion") or "") == FAILURE for run in mine):	if False:	tests/ci/cancel/others.test.sh
+cancel-others-needs-failure	scripts/ci/cancel/others.sh	if not any(str(run.get("conclusion") or "") in FAILURES for run in mine):	if False:	tests/ci/cancel/others.test.sh
 cancel-others-only-cancellable	scripts/ci/cancel/others.sh	    if key not in cancellable:	    if False:	tests/ci/cancel/others.test.sh
 cancel-others-never-wins	scripts/ci/cancel/others.sh	    if any(pattern in key for pattern in never):	    if False:	tests/ci/cancel/others.test.sh
 cancel-others-not-own-run	scripts/ci/cancel/others.sh	    if own and identifier == own:	    if False:	tests/ci/cancel/others.test.sh
