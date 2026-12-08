@@ -390,7 +390,7 @@ jobs:
           EVENT: ${{ github.event_name }}
           GUARD_JOB: every commit pushed to main is a pull request or only what the updater writes
           # Empty, or the full hash of the one commit checked by hand. A literal, never an expression.
-          VERIFIED_FROM: "029158ea97ed7480e0ef8be5e3d7f910dcdfee3d"
+          VERIFIED_FROM: "c3a2fd00407839a375eb314754919ae507210051"
           MAX_PAGES: "5"
         run: |
           set -euo pipefail
