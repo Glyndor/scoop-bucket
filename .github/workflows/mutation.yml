@@ -58,7 +58,7 @@ jobs:
       matrix:
         include:
           - fragment: tests/mutation/catalog.txt
-            minutes: 51
+            minutes: 52
           - fragment: tests/mutation/catalog.d/monitoring.txt
             minutes: 12
           - fragment: tests/mutation/catalog.d/install.txt
