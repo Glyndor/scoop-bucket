@@ -290,11 +290,11 @@ verify_attestation() { # $1=repo $2=tag $3=asset $4=expected_sha256
 		# attack; the other two are. All three fail closed.
 		local msg
 		msg="$(tr '\n' ' ' < "$err_path")"
-		if printf '%s' "$msg" | grep -qi 'no attestation\|not found\|404'; then
+		if grep -qi 'no attestation\|not found\|404' <<<"$msg"; then
 			echo "::error::$repo $tag: $asset carries no attestation; this release was not built by a workflow that emits provenance, or predates provenance verification" >&2
-		elif printf '%s' "$msg" | grep -qi 'signer\|workflow does not match\|cert-identity'; then
+		elif grep -qi 'signer\|workflow does not match\|cert-identity' <<<"$msg"; then
 			echo "::error::$repo $tag: $asset's attestation was not signed by the release workflow of $repo" >&2
-		elif printf '%s' "$msg" | grep -qi 'source ref\|sourcerepositoryref\|different tag'; then
+		elif grep -qi 'source ref\|sourcerepositoryref\|different tag' <<<"$msg"; then
 			echo "::error::$repo $tag: $asset's attestation names a different tag; the artifact was built from another tag, not $tag" >&2
 		else
 			echo "::error::$repo $tag: $asset attestation verification failed: $msg" >&2
@@ -512,14 +512,14 @@ render_product() { # $1=table entry
 	# a-z also matches accented letters. The roster belongs to this repository, so
 	# this is defence in depth for the day it has an automated source, not an
 	# answer to a known attack.
-	printf '%s' "$manifest" | LC_ALL=C grep -qE '^[a-z0-9][a-z0-9._-]*$' || {
+	LC_ALL=C grep -qE '^[a-z0-9][a-z0-9._-]*$' <<<"$manifest" || {
 		echo "::error::the PRODUCTS entry \"$entry\" has an invalid manifest name \"$manifest\""
 		return 1
 	}
 
 	# The repository and the two asset names reach the download url. Same
 	# reasoning as the manifest name; "-" means nothing published for the slot.
-	printf '%s' "$repo" | LC_ALL=C grep -qE '^[A-Za-z0-9][A-Za-z0-9._-]*/[A-Za-z0-9][A-Za-z0-9._-]*$' || {
+	LC_ALL=C grep -qE '^[A-Za-z0-9][A-Za-z0-9._-]*/[A-Za-z0-9][A-Za-z0-9._-]*$' <<<"$repo" || {
 		echo "::error::the PRODUCTS entry \"$entry\" has an invalid repository \"$repo\""
 		return 1
 	}
@@ -532,7 +532,7 @@ render_product() { # $1=table entry
 	esac
 	for field in a64 aarm; do
 		[ "${!field}" = "-" ] && continue
-		printf '%s' "${!field}" | LC_ALL=C grep -qE '^[A-Za-z0-9][A-Za-z0-9._-]*$' || {
+		LC_ALL=C grep -qE '^[A-Za-z0-9][A-Za-z0-9._-]*$' <<<"${!field}" || {
 			echo "::error::the PRODUCTS entry \"$entry\" has an invalid asset name in $field"
 			return 1
 		}
