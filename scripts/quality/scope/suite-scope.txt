@@ -599,6 +599,11 @@ tests/monitoring/report-failure.test.sh
 	scripts/monitoring/report-failure.sh
 	tests/monitoring/report-failure.test.sh
 
+tests/monitoring/retry-scheduled.test.sh
+	scripts/monitoring/retry-scheduled.sh
+	.github/workflows/scheduled-retry.yml
+	tests/monitoring/**
+
 # The install of an app from the bucket and the search of the manifest before it read the history of the manifests; the
 # workflow that runs them on a push is read by the policy suite.
 

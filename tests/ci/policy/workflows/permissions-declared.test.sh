@@ -71,12 +71,15 @@ SECRET = re.compile(r"(?<![\w.-])secrets(?:\.\w|\[)")
 #   guard-ran         the watcher that reports a pull request whose guard never ran.
 #   report            the two jobs that open the issue that says a failure happened:
 #                     the one of `generated-on-main.yml` and the one of `pushes-to-main.yml`.
+#   retry             starts a failed scheduled run again and writes the issue when the second
+#                     attempt fails; it runs only the script of main.
 ALLOWED_WRITES = {
     ("cancel-others.yml", "cancel-others"): frozenset({"actions"}),
     ("freshness.yml", "ruleset"): frozenset({"issues"}),
     ("freshness.yml", "guard-ran"): frozenset({"issues"}),
     ("generated-on-main.yml", "report"): frozenset({"issues"}),
     ("pushes-to-main.yml", "report"): frozenset({"issues"}),
+    ("scheduled-retry.yml", "retry"): frozenset({"actions", "issues"}),
 }
 
 files = sorted(glob.glob(os.path.join(root, "*.yml")) + glob.glob(os.path.join(root, "*.yaml")))
