@@ -39,8 +39,8 @@ that no pull request produced has no checks run on it, so the push needs a
 bypass actor on the ruleset. `github-actions[bot]` cannot be one; a GitHub App
 can. `glyndor-updater` is that app, installed on this repository with
 `contents: write` and nothing else. The commit job mints a short-lived token from the
-app's private key (`UPDATER_APP_PRIVATE_KEY`, a repository secret; the id is
-the variable `UPDATER_APP_ID`), asked for with `permission-contents: write` and
+app's private key (`UPDATER_APP_PRIVATE_KEY`, a repository secret; the app's
+client id is the variable `UPDATER_CLIENT_ID`, a public identifier), asked for with `permission-contents: write` and
 no other permission, on every scheduled run, so a removed
 installation or a broken key turns into a red run within the hour.
 
