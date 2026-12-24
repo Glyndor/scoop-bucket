@@ -8,3 +8,20 @@
 tests/ci/policy/workflows/main/judge-merged.test.sh
 	.github/workflows/judge-merged.yml
 	.github/workflows/pushes-to-main.yml
+	.github/workflows/dependabot-merge.yml
+	scripts/ci/dependabot/merge.sh
+
+# --- the Dependabot merge gates ----------------------------------------------
+#
+# The merge job and its two scripts: the first-seen mark and the merge itself. Both suites read
+# the workflow and the scripts of the job, so a change to either one runs them.
+
+tests/ci/dependabot/first-seen.test.sh
+	scripts/ci/dependabot/first-seen.sh
+	tests/ci/dependabot/**
+
+tests/ci/dependabot/merge.test.sh
+	scripts/ci/dependabot/merge.sh
+	scripts/ci/dependabot/first-seen.sh
+	tests/ci/dependabot/**
+	.github/workflows/dependabot-merge.yml

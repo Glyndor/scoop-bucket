@@ -8,3 +8,4 @@ tests/mutation/catalog.d/monitoring.txt	55	345	measured on a runner by the dispa
 tests/mutation/catalog.d/ruleset.txt	30	87	estimated from the dispatch of 2026-11-22: 630 seconds over 216 entries, scaled to 30 entries
 tests/mutation/catalog.d/install.txt	22	64	estimated from the dispatch of 2026-11-22: 630 seconds over 216 entries, scaled to 22 entries
 tests/mutation/catalog.d/scheduled-retry.txt	16	47	estimated from the dispatch of 2026-11-22: 630 seconds over 216 entries, scaled to 16 entries; a local run of the 16 took 30 seconds
+tests/mutation/catalog.d/dependabot-merge.txt	69	726	estimated from the time of the two suites on a workstation, to be replaced by the time the run prints
