@@ -111,7 +111,7 @@ check "and no digest was reported as verified" "0" "$(said 'verified ')"
 # the list of v9.9.9 again, not with the one read last.
 good_tree "$WORK/two-tags"
 publish Glyndor/podup v9.9.8 podup-windows-arm64.exe
-mkdir -p "$WORK/older"; cp -r "$RELEASES/Glyndor__podup/." "$WORK/older/"
+mkdir -p "$WORK/older"; cp -R "$RELEASES/Glyndor__podup/." "$WORK/older/"
 publish Glyndor/podup v9.9.9 podup-windows-x86_64.exe podup-windows-arm64.exe
 mkdir -p "$RELEASES/Glyndor__podup/tags"; mv "$WORK/older" "$RELEASES/Glyndor__podup/tags/v9.9.8"
 edit "$WORK/two-tags" '.architecture["arm64"].url |= sub("v9.9.9"; "v9.9.8") | .architecture["32bit"] = .architecture["64bit"]'
