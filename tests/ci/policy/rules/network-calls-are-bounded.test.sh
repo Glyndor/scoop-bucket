@@ -143,9 +143,9 @@ SH
 out="$(check_curl "$WORK" 2>&1)"; rc=$?
 check "a planted violation is caught" 1 "$rc"
 check "and names the offending file" 1 \
-	"$(printf '%s' "$out" | grep -q 'bad.sh' && echo 1 || echo 0)"
+	"$(grep -q 'bad.sh' <<<"$out" && echo 1 || echo 0)"
 check "and names the line number" 1 \
-	"$(printf '%s' "$out" | grep -qE 'bad\.sh:.*line 3' && echo 1 || echo 0)"
+	"$(grep -qE 'bad\.sh:.*line 3' <<<"$out" && echo 1 || echo 0)"
 check "and does not name a script that has --max-time" 0 \
 	"$(printf '%s' "$out" | grep -c 'good.sh')"
 check "and does not name the comment-only script" 0 \
