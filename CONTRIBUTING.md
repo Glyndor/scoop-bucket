@@ -249,7 +249,7 @@ A suite that cannot run on a pull request goes in `scripts/quality/coverage/suit
 with its reason. That list is read from the base commit too, so an entry takes
 effect from the pull request after the one that adds it.
 
-**A new suite needs an entry in `scripts/quality/scope/suite-scope.txt`.**
+**A new suite needs an entry in `scripts/quality/scope/suite-scope.txt`, or in a `.txt` file of `scripts/quality/scope/suite-scope.d/`; a suite listed in two of them is refused.**
 On a pull request the runner skips the suites whose paths the change does not
 touch, so a suite with no entry would run every time and
 `tests/quality/scope/ci-job-scope-suites.test.sh` fails until it has one. List every
@@ -307,6 +307,9 @@ catch, because a count per file cannot tell one guard from another.
 | `drift.yml` | a copy this repository shares with a sibling channel no longer agrees: a reusable workflow, the renderer's verification logic, or one of the scripts and tests the bucket and the tap carry as exact copies |
 | `dco-on-main.yml` | a human commit reached `main` without a `Signed-off-by` trailer; detection after the push, not prevention |
 | `mutation.yml` | a guard of `scripts/` was weakened and no suite noticed; the weekly sweep breaks each guard on purpose and requires a suite to see it |
+| `scheduled-retry.yml` | starts a failed scheduled run again once and opens an issue when the second attempt fails; a publication is not started again, and its first failure opens the issue |
+
+A new scheduled workflow is added to the lists in `scheduled-retry.yml` (its name and its file) as well as to the freshness watchers.
 
 Every reusable lives in `.github/workflows/reusable-*.yml` as a copy kept identical in logic to the
 copies in the sibling channels (`scripts/monitoring/check-reusable-drift.sh` compares

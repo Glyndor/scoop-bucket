@@ -514,3 +514,9 @@ cancel-others-statuses	scripts/ci/cancel/others.sh	CANCELLABLE_STATUS = ("queued
 cancel-others-same-event	scripts/ci/cancel/others.sh	    and str(run.get("event") or "") == "pull_request"	    and True	tests/ci/cancel/others.test.sh
 cancel-others-same-branch	scripts/ci/cancel/others.sh	    and str(run.get("headBranch") or "") == head_branch	    and True	tests/ci/cancel/others.test.sh
 cancel-others-same-commit	scripts/ci/cancel/others.sh	    and str(run.get("headSha") or "") == head_sha	    and True	tests/ci/cancel/others.test.sh
+scope-fragments-ignored	scripts/quality/scope/ci-job-scope.sh	        for _, sha in sorted(entries):	        for _, sha in sorted(entries)[:0]:	tests/quality/scope/ci-job-scope-suites.test.sh
+scope-fragments-global	scripts/quality/scope/ci-job-scope.sh	    FRAGMENTS + "/**",	    FRAGMENTS + "/none/**",	tests/quality/scope/ci-job-scope-suites.test.sh
+scope-duplicate-across-files	scripts/quality/scope/ci-job-scope.sh	            if suite in scope:	            if False:	tests/quality/scope/ci-job-scope-suites.test.sh
+scope-no-folder-read	scripts/quality/scope/ci-job-scope.sh	        if not folder:	        if False:	tests/quality/scope/ci-job-scope-suites.test.sh
+scope-fragment-strict-utf8	scripts/quality/scope/ci-job-scope.sh	            text = body.decode("utf-8")	            text = body.decode("utf-8", "replace")	tests/quality/scope/ci-job-scope-suites.test.sh
+scope-fragment-nul	scripts/quality/scope/ci-job-scope.sh	        if "\0" in text:	        if False:	tests/quality/scope/ci-job-scope-suites.test.sh
