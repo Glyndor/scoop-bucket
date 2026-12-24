@@ -1,0 +1,10 @@
+# Continues scripts/quality/scope/suite-scope.txt: read after it, see its header.
+
+# --- the judge of a merge made with a job token ------------------------------
+#
+# The judge reads the commit main had and the guard's step in pushes-to-main.yml, which it copies;
+# its own workflow is the input of its suite.
+
+tests/ci/policy/workflows/main/judge-merged.test.sh
+	.github/workflows/judge-merged.yml
+	.github/workflows/pushes-to-main.yml
