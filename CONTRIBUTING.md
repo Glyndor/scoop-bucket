@@ -308,6 +308,7 @@ catch, because a count per file cannot tell one guard from another.
 | `dco-on-main.yml` | a human commit reached `main` without a `Signed-off-by` trailer; detection after the push, not prevention |
 | `mutation.yml` | a guard of `scripts/` was weakened and no suite noticed; the weekly sweep breaks each guard on purpose and requires a suite to see it |
 | `scheduled-retry.yml` | starts a failed scheduled run again once and opens an issue when the second attempt fails; a publication is not started again, and its first failure opens the issue |
+| `judge-merged.yml` | started by the merge job for the commit it merged; judges it from the commit main had and writes the verdict under the guard's name |
 
 A new scheduled workflow is added to the lists in `scheduled-retry.yml` (its name and its file) as well as to the freshness watchers.
 

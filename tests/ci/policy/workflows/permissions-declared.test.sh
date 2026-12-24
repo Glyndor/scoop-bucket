@@ -78,6 +78,7 @@ ALLOWED_WRITES = {
     ("freshness.yml", "ruleset"): frozenset({"issues"}),
     ("freshness.yml", "guard-ran"): frozenset({"issues"}),
     ("generated-on-main.yml", "report"): frozenset({"issues"}),
+    ("judge-merged.yml", "judge"): frozenset({"checks"}),
     ("pushes-to-main.yml", "report"): frozenset({"issues"}),
     ("scheduled-retry.yml", "retry"): frozenset({"actions", "issues"}),
 }

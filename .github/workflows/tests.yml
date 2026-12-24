@@ -93,6 +93,7 @@ jobs:
         ./tests/governance/check-dco-on-main.test.sh
         ./tests/governance/check-issue-templates.test.sh
         ./tests/monitoring/check-main-ruleset.test.sh
+        ./tests/ci/policy/workflows/main/judge-merged.test.sh
         ./tests/ci/policy/workflows/main/push-runs-only-what-main-owns.test.sh
         ./tests/ci/policy/workflows/main/recent-pushes-are-judged.test.sh
         ./tests/ci/policy/workflows/main/main-judges-from-the-commit-it-had.test.sh
