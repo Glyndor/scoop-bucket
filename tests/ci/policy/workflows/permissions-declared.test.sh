@@ -73,8 +73,11 @@ SECRET = re.compile(r"(?<![\w.-])secrets(?:\.\w|\[)")
 #                     the one of `generated-on-main.yml` and the one of `pushes-to-main.yml`.
 #   retry             starts a failed scheduled run again and writes the issue when the second
 #                     attempt fails; it runs only the script of main.
+#   merge             the job that merges a green Dependabot patch or minor. It writes what its
+#                     name says from main and runs nothing of the change it reads.
 ALLOWED_WRITES = {
     ("cancel-others.yml", "cancel-others"): frozenset({"actions"}),
+    ("dependabot-merge.yml", "merge"): frozenset({"contents", "issues", "checks", "actions"}),
     ("freshness.yml", "ruleset"): frozenset({"issues"}),
     ("freshness.yml", "guard-ran"): frozenset({"issues"}),
     ("generated-on-main.yml", "report"): frozenset({"issues"}),
