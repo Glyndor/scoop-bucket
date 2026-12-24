@@ -557,7 +557,9 @@ check "a base without the folder keeps the suites it always kept" \
 # base_raw <path> <printf format>: one file of the BASE with exact bytes (a NUL cannot live in a bash string).
 base_raw() {
 	git -C "$R" checkout -q main
-	mkdir -p "$(dirname "$R/$1")"; printf "$2" > "$R/$1"
+	mkdir -p "$(dirname "$R/$1")"
+	# shellcheck disable=SC2059 # the caller passes a format: the bytes are written as escapes
+	printf "$2" > "$R/$1"
 	git -C "$R" add -A; git -C "$R" commit -qm "base $1"
 	git -C "$R" branch -D pr -q; git -C "$R" checkout -q -b pr
 }

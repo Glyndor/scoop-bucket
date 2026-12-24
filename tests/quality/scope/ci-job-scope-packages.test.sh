@@ -209,6 +209,7 @@ refused "a selected suite the policy does not cover" "suite dependencies not est
 
 # --- an entry that lives in a fragment of the map is read like one in the main map
 
+# shellcheck disable=SC2016 # the fixture is a script: it expands when the repository is built
 repo fragment-entry 'mkdir -p scripts/quality/scope/suite-scope.d
 printf "%s\n\t**\n%s\n\tother.txt\n" "$EDITOR" "$OTHER" > scripts/quality/scope/suite-scope.txt
 printf "%s\n\tarchive.txt\n" "$BUILD" > scripts/quality/scope/suite-scope.d/build.txt'
