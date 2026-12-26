@@ -253,12 +253,10 @@ jobs:
     # 2026-11-20. The image is named because this job's verdict depends on the
     # tools it ships, so a new image arrives as a commit and not overnight.
     runs-on: ubuntu-26.04
-    # Measured at up to 83 seconds in apt; the suite grows with the tree.
-    # The org floor for a job whose honest run is seconds is ten minutes;
-    # this one gets fifteen because the worst-case run on the largest
-    # consumer sits well above the floor and there is no second consumer
-    # to make a tighter number mean anything.
-    timeout-minutes: 15
+    # The same ceiling in every channel, so the copies do not drift. apt runs
+    # the suites of its recovery in this job and has taken 838 s; the six-hour
+    # default is what a hang would otherwise cost.
+    timeout-minutes: 25
     defaults:
       run:
         working-directory: ${{ inputs.working-directory }}
